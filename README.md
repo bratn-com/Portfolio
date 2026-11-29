@@ -12,6 +12,8 @@ Wizualna kopia [bratn.com](https://www.bratn.com/): strona główna, about, cont
    **Repozytorium prywatne:** publiczne GitHub Pages z Actions wymaga planu płatnego (Team/Enterprise); przy darmowym koncie ustaw repo na **public** albo zostań przy podglądzie lokalnym (`git pull` + `http.server`).  
    Jeśli w logu widzisz **„Branch … is not allowed to deploy to github-pages”**, to ktoś ustawił **ochronę środowiska** `github-pages` (Settings → Environments). Workflow w repo jest bez tego bloku; jeśli nadal używasz własnej wersji z `environment: github-pages`, dopisz branch albo wyłącz reguły dla tego środowiska.
 
+   **Domena bratn.com:** w root jest `CNAME` (`www.bratn.com`). DNS + ustawienia w GitHub — krok po kroku w [docs/custom-domain-bratn.com.md](docs/custom-domain-bratn.com.md). Po podpięciu strona jest pod `https://www.bratn.com/` (bez `/Portfolio`).
+
 2. **Lokalnie z gitem (najszybszy podgląd u siebie)**  
    ```bash
    git clone https://github.com/bratn-com/Portfolio.git
