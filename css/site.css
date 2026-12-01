@@ -253,7 +253,8 @@ a { color: inherit; }
 .shape-work { left: 33.34%; top: 0.19%; width: 30.51%; height: 99.45%; z-index: 2; }
 .shape-portfolio { left: 59.52%; top: 31.9%; width: 40.48%; height: 68.12%; z-index: 1; }
 
-.shape-label {
+.shape-label,
+.shape-mobile {
   display: none;
 }
 
@@ -962,30 +963,39 @@ a { color: inherit; }
   }
 
   .home .land {
-    top: 56%;
-    width: min(100%, calc(100% - 32px));
-    aspect-ratio: 1198 / 230;
+    top: 52%;
+    width: calc(100% - 20px);
+    aspect-ratio: 1000 / 420;
+  }
+
+  .home .shape > .shape-magnet-svg:not(.shape-mobile) {
+    display: none;
+  }
+
+  .home .shape-mobile {
+    display: block;
   }
 
   .home .shape-about {
-    left: -1%;
-    top: 6%;
-    width: 50.5%;
-    height: 70%;
+    left: 0.8%;
+    top: 3.8%;
+    width: 41.5%;
+    height: 66.2%;
   }
 
   .home .shape-work {
-    left: 29.5%;
-    top: 0;
-    width: 33.5%;
-    height: 96%;
+    left: 30.8%;
+    top: 1.9%;
+    width: 39.2%;
+    height: 91.7%;
+    z-index: 2;
   }
 
   .home .shape-portfolio {
-    left: 54%;
-    top: 26%;
-    width: 46.5%;
-    height: 74%;
+    left: 60%;
+    top: 28.1%;
+    width: 40%;
+    height: 71.9%;
   }
 
   .shape-label {
@@ -1002,18 +1012,18 @@ a { color: inherit; }
   }
 
   .shape-about .shape-label {
-    top: 4%;
-    left: 10%;
+    top: 46%;
+    left: 4%;
   }
 
   .shape-work .shape-label {
-    left: 34%;
-    bottom: 4%;
+    left: 36%;
+    bottom: 14%;
   }
 
   .shape-portfolio .shape-label {
-    top: 40%;
-    right: 12%;
+    top: 42%;
+    right: 8%;
     left: auto;
   }
 }

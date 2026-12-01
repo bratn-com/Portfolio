@@ -133,7 +133,15 @@
 
   function runTransition(shapeLink, href) {
     if (busy) return;
-    var svg = shapeLink.querySelector("svg.shape-magnet-svg");
+    var svg = null;
+    var svgList = shapeLink.querySelectorAll("svg.shape-magnet-svg");
+    for (var si = 0; si < svgList.length; si++) {
+      if (svgList[si].getClientRects().length) {
+        svg = svgList[si];
+        break;
+      }
+    }
+    if (!svg) svg = svgList[0] || null;
     var pathEl = svg && svg.querySelector("path");
     if (!svg || !pathEl) {
       window.location.href = href;
