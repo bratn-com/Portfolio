@@ -21,26 +21,6 @@
     ],
   };
 
-  /** Mobile home facets, each in its own viewBox (see index.html .shape-mobile). */
-  var SHAPE_VERTICES_MOBILE = {
-    about: [
-      [0, 278],
-      [415, 0],
-      [350, 259],
-    ],
-    work: [
-      [115, 0],
-      [0, 322],
-      [392, 385],
-      [354, 188],
-    ],
-    portfolio: [
-      [0, 47],
-      [400, 0],
-      [55, 302],
-    ],
-  };
-
   var links = document.querySelectorAll("a.shape[data-shape-magnet]");
   if (!links.length) return;
 
@@ -167,43 +147,24 @@
   }
 
   var state = [];
-  var mobileMode = null;
-
-  function pickSvg(link, mobile) {
-    var list = link.querySelectorAll("svg.shape-magnet-svg");
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].classList.contains("shape-mobile") === mobile) return list[i];
-    }
-    return list[0] || null;
+  for (var li = 0; li < links.length; li++) {
+    var link = links[li];
+    var key = link.getAttribute("data-shape-magnet");
+    var base = SHAPE_VERTICES[key];
+    var svg = link.querySelector("svg.shape-magnet-svg");
+    var path = svg && svg.querySelector("path.shape-magnet-path");
+    if (!base || !svg || !path) continue;
+    path.setAttribute("d", buildPath(base));
+    state.push({
+      link: link,
+      svg: svg,
+      path: path,
+      base: base,
+      key: key,
+      centroid: polygonCentroid(base),
+      smoothed: cloneVertices(base),
+    });
   }
-
-  function bindShapes() {
-    var mobile = window.matchMedia("(max-width: 800px)").matches;
-    if (mobile === mobileMode && state.length) return;
-    mobileMode = mobile;
-    var table = mobile ? SHAPE_VERTICES_MOBILE : SHAPE_VERTICES;
-    state.length = 0;
-    for (var li = 0; li < links.length; li++) {
-      var link = links[li];
-      var key = link.getAttribute("data-shape-magnet");
-      var base = table[key];
-      var svg = pickSvg(link, mobile);
-      var path = svg && svg.querySelector("path.shape-magnet-path");
-      if (!base || !svg || !path) continue;
-      path.setAttribute("d", buildPath(base));
-      state.push({
-        link: link,
-        svg: svg,
-        path: path,
-        base: base,
-        key: key,
-        centroid: polygonCentroid(base),
-        smoothed: cloneVertices(base),
-      });
-    }
-  }
-
-  bindShapes();
 
   if (!state.length) return;
 
@@ -289,7 +250,6 @@
   }, { passive: true });
 
   window.addEventListener("resize", function () {
-    bindShapes();
     schedule(lastX, lastY);
   });
 })();
