@@ -253,10 +253,6 @@ a { color: inherit; }
 .shape-work { left: 33.34%; top: 0.19%; width: 30.51%; height: 99.45%; z-index: 2; }
 .shape-portfolio { left: 59.52%; top: 31.9%; width: 40.48%; height: 68.12%; z-index: 1; }
 
-.shape-label {
-  display: none;
-}
-
 /* Morph overlay: triangle → rectangle (about/contact) — see js/shape-nav-transition.js */
 .shape-nav-flip-overlay {
   position: fixed;
@@ -947,74 +943,6 @@ a { color: inherit; }
   .portfolio-page[data-category="motion"] .pager {
     position: static;
     margin: 48px var(--pad) 36px;
-  }
-
-  /* Home: hint niżej, szerszy układ kształtów, etykiety nawigacji */
-  .home .hint {
-    top: 31%;
-    width: 124px;
-    height: 124px;
-  }
-
-  .home .hint p {
-    font-size: 13px;
-    line-height: 17px;
-  }
-
-  .home .land {
-    top: 56%;
-    width: min(100%, calc(100% - 32px));
-    aspect-ratio: 1198 / 230;
-  }
-
-  .home .shape-about {
-    left: -1%;
-    top: 6%;
-    width: 50.5%;
-    height: 70%;
-  }
-
-  .home .shape-work {
-    left: 29.5%;
-    top: 0;
-    width: 33.5%;
-    height: 96%;
-  }
-
-  .home .shape-portfolio {
-    left: 54%;
-    top: 26%;
-    width: 46.5%;
-    height: 74%;
-  }
-
-  .shape-label {
-    display: block;
-    position: absolute;
-    z-index: 3;
-    margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.9);
-    letter-spacing: 0.03em;
-    pointer-events: none;
-  }
-
-  .shape-about .shape-label {
-    top: 4%;
-    left: 10%;
-  }
-
-  .shape-work .shape-label {
-    left: 34%;
-    bottom: 4%;
-  }
-
-  .shape-portfolio .shape-label {
-    top: 40%;
-    right: 12%;
-    left: auto;
   }
 }
 
