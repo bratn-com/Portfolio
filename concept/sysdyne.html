@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sysdyne — concept</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #e7e7e4;
+        --ink: #1c1c1c;
+        --muted: #5e5e5a;
+        --line: #c9c9c4;
+        --orange: #e4571b;
+        --measure: 1080px;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Manrope, sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .draft {
+        margin: 0;
+        padding: 10px 24px;
+        background: #1c1c1c;
+        color: #f2f2ef;
+        font-size: 13px;
+        letter-spacing: 0.01em;
+      }
+
+      .wrap {
+        width: min(var(--measure), calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      header.top {
+        padding: 56px 0 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 16em;
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      .lead {
+        max-width: 38em;
+        margin: 18px 0 0;
+        color: var(--muted);
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      figcaption {
+        display: grid;
+        grid-template-columns: 7em 1fr;
+        gap: 16px;
+        padding: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      figcaption b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .block {
+        padding: 72px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kicker {
+        margin: 0 0 14px;
+        color: var(--orange);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        max-width: 16em;
+        font-size: clamp(26px, 3vw, 32px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.7fr);
+        gap: 48px 64px;
+        align-items: start;
+      }
+
+      p { margin: 0; }
+
+      .split p + p { margin-top: 14px; }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      li:last-child { border-bottom: 1px solid var(--line); }
+
+      li span {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .shot { margin-top: 36px; }
+
+      footer {
+        padding: 28px 0 48px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 800px) {
+        .split,
+        figcaption { grid-template-columns: 1fr; }
+        .block { padding: 48px 0; }
+        header.top { padding-top: 36px; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="draft">Koncept do oceny. Nie zastępuje case study na stronie.</p>
+    <header class="top">
+      <div class="wrap">
+        <p class="meta">
+          <span>Sysdyne</span>
+          <span>2022–2026</span>
+          <span>UX/UI, with a US product manager and a team in Warsaw</span>
+        </p>
+        <h1>Four products. One way to read an order.</h1>
+        <p class="lead">ConcreteGO, Delivery-Go, Batch-Go and the driver app had each grown their own screens. Dispatch, the plant and the truck still had to agree on what an order was doing.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section class="block">
+        <figure>
+          <img src="../content/images/case-studies/sysdyne/dgo-dashboard.jpg" alt="Delivery-Go dashboard with deliveries grouped into delivering, scheduled and completed." />
+          <figcaption>
+            <b>Delivery-Go</b>
+            <span>A dispatcher sees what is on the road, what is still loading, and what is finished. Status color is the same cue on every card.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="block">
+        <div class="split">
+          <div>
+            <p class="kicker">What stayed complicated</p>
+            <h2>The order form is long because the phone call is long.</h2>
+            <p>Dispatchers build an order while they are talking to the customer. Customer, mix, schedule and tickets stay on one page. The work was to make that page scannable, not to turn it into a short wizard.</p>
+          </div>
+          <ul>
+            <li><span>Kept</span>The full record on one screen.</li>
+            <li><span>Changed</span>Section labels and status colors, so the same state reads the same in every product.</li>
+            <li><span>Left alone</span>Plant-floor controls in Batch-Go. They describe a machine, not a form.</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../content/images/case-studies/sysdyne/cgo-demand.jpg" alt="ConcreteGO truck demand view with a volume chart and an orders table." />
+          <figcaption>
+            <b>ConcreteGO</b>
+            <span>Demand for the day sits above the orders. The chart is the scan. The table is where someone acts.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="block">
+        <div class="split">
+          <div>
+            <p class="kicker">On the truck</p>
+            <h2>The tablet is the current delivery, not a smaller desktop.</h2>
+            <p>A driver needs the stop, the ticket and the next step. The desktop can show the whole fleet. The tablet shows one job, with targets large enough for a cab.</p>
+          </div>
+          <ul>
+            <li><span>Desktop</span>Many orders, one person watching them.</li>
+            <li><span>Tablet</span>One order, one person driving it.</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../content/images/case-studies/sysdyne/drv-stage.jpg" alt="Driver app screen for the current stage of a delivery." />
+          <figcaption>
+            <b>Driver app</b>
+            <span>One stage of the delivery. The next action is the screen, not a button buried in a dashboard.</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+    <footer>
+      <div class="wrap">Concept for review. The published case study is unchanged.</div>
+    </footer>
+  </body>
+</html>
