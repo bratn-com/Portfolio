@@ -672,7 +672,7 @@
 .docs-copy {
   grid-column: 2;
   grid-row: 1;
-  align-self: end;
+  align-self: start;
   padding-top: 0;
 }
 .docs-copy .prose {
