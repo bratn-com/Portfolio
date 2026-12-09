@@ -300,7 +300,7 @@
 .ecosystem .prose {
   grid-column: 2;
   grid-row: 1;
-  align-self: end;
+  align-self: start;
   max-width: 38ch;
   font-weight: 500;
   color: #6f6b64;
