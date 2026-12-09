@@ -1641,11 +1641,11 @@
 }
 
 .study-v2 {
-  --bg: #e7e7e4;
-  --ink: #1c1c1c;
-  --muted: #5e5e5a;
-  --line: #c9c9c4;
-  --orange: #e4571b;
+  --bg: #181818;
+  --ink: #f4f4f2;
+  --muted: #a3a39e;
+  --line: rgba(255, 255, 255, 0.14);
+  --orange: #ff6a2a;
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
@@ -1754,6 +1754,7 @@
   display: block;
   width: 100%;
   height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .study-v2 figcaption {
